@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+@import 'tw-animate-css';
+@config '../../tailwind.config.ts';
+
+@custom-variant dark (&:is(.dark *));
+
+/* @tailwind base; */
+/* @tailwind components; */
+/* @tailwind utilities; */
+
+/* Color palette (RGB for alpha support) */
+:root {
+  --primary-100: 211 187 250; /*#d3bbfa */
+  --primary-200: 129 68 223; /* #8144df */
+  --primary-300: 99 42 187; /* #632abb */
+
+  --gray-100: 255 255 255;
+  --gray-200: 181 181 181;
+  --gray-300: 84 83 87;
+  --gray-400: 36 36 36;
+  --gray-500: 15 15 15;
+  --gray-600: 2 2 3;
+
+  --secondary-100: 220 73 166; /* #dc49a6 */
+  --secondary-200: 184 51 135; /* #b83387 */
+  --secondary-300: 220 73 166; /* base (use alpha in tailwind) */
+
+  /* Primary colors */
+  --color-primary-100: #d3bbfa; /* Light primary */
+  --color-primary-200: #8144df; /* Medium primary */
+  --color-primary-300: #632abb; /* Dark primary */
+
+  /* Neutral (Gray) Colors */
+  --color-gray-100: #ffffff; /* White */
+  --color-gray-200: #b5b5b5; /* Light gray */
+  --color-gray-300: #545357; /* Medium gray */
+  --color-gray-400: #242424; /* Dark gray */
+  --color-gray-500: #0f0f0f; /* Very dark gray */
+  --color-gray-600: #020203; /* Almost black */
+
+  /* Secondary colors */
+  --color-secondary-100: rgba(
+    220,
+    73,
+    166,
+    0.4
+  ); /* Main secondary color with 40% opacity*/
+  --color-secondary-200: #dc49a6; /* Darker secondary color */
+  --color-secondary-300: #b83387; /* Darkest secondary 
+
+  /* Gradients */
+  --gradient-purple-pink: linear-gradient(90deg, #8144df, #dc49a6);
+
+  --gradient-pink-purple: linear-gradient(90deg, #dc49a6, #8144df);
+
+  /* Text gradient utility classes */
+  .text-gradient-pink-purple {
+    background-image: var(--gradient-pink-purple);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(129, 68, 223, 0.35));
+  }
+
+  /* Border gradient utility class */
+  .gradient-border {
+    border: 2px solid transparent;
+    background:
+      linear-gradient(#0000, #0000) padding-box,
+      linear-gradient(90deg, #dc49a6, #8144df) border-box;
+    border-radius: 8px;
+    box-shadow: 0 0 18px rgba(129, 68, 223, 0.35);
+  }
+
+  /* Highlight bar di belakang teks */
+  .highlight-bar {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 1.6rem; /* atur sesuai */
+    border-radius: 10px;
+    background: rgba(129, 68, 223, 0.4);
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.45) inset;
+    filter: blur(1px);
+    pointer-events: none;
+  }
+
+  /* Border gradient ala Figma */
+  .gradient-border-figma {
+    border: 2px solid transparent;
+    background:
+      linear-gradient(#0000, #0000) padding-box,
+      linear-gradient(90deg, #8746e8, #dc49a6) border-box;
+    border-radius: var(--radius-4xl); /* 24px */
+  }
+
+  /* Dot grid halus untuk overlay */
+  .dot-grid {
+    background-image: radial-gradient(currentColor 1px, transparent 1px);
+    background-size: 14px 14px;
+    color: rgba(255, 255, 255, 0.12);
+  }
+  :root:not(.dark) .dot-grid {
+    color: rgba(0, 0, 0, 0.08);
+  }
+
+  /* Border Radius */
+  --radius-none: 0rem;
+  --radius-xxs: 0.125rem; /* 2px */
+  --radius-xs: 0.25rem; /* 4px */
+  --radius-sm: 0.375rem; /* 6px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: 0.625rem; /* 10px */
+  --radius-xl: 0.75rem; /* 12px */
+  --radius-2xl: 1rem; /* 16px */
+  --radius-3xl: 1.25rem; /* 20px */
+  --radius-4xl: 1.5rem; /* 24px */
+  --radius-full: 9999px; /*infinite */
+
+  /* Spacing */
+  --spacing-none: 0rem; /* 0px */
+  --spacing-xxs: 0.125rem; /* 2px */
+  --spacing-xs: 0.25rem; /* 4px */
+  --spacing-sm: 0.375rem; /* 6px */
+  --spacing-md: 0.5rem; /* 8px */
+  --spacing-lg: 0.75rem; /* 12px */
+  --spacing-xl: 1rem; /* 16px */
+  --spacing-2xl: 1.25rem; /* 20px */
+  --spacing-3xl: 1.5rem; /* 24px */
+  --spacing-4xl: 2rem; /* 32px */
+  --spacing-5xl: 2.5rem; /* 40px */
+  --spacing-6xl: 3rem; /* 48px */
+  --spacing-7xl: 4rem; /* 64px */
+  --spacing-8xl: 5rem; /* 80px */
+  --spacing-9xl: 6rem; /* 96px */
+  --spacing-10xl: 8rem; /* 128px */
+  --spacing-11xl: 8.75rem; /* 140px */
+}
+
+/* light theme */
+:root:not(.dark) {
+  --gray-100: 15 15 15; /* text utama (gelap) */
+  --gray-200: 36 36 36;
+  --gray-300: 84 83 87;
+  --gray-400: 181 181 181;
+  --gray-500: 245 245 245; /* surface terang */
+  --gray-600: 255 255 255; /* page background terang */
+  /* Primary/secondary boleh tetap sama atau disesuaikan jika perlu kontras */
+}
+
+html,
+body {
+  background-color: rgb(var(--gray-600));
+  color: rgb(var(--gray-100));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.card {
+  @apply rounded-2xl border border-gray-400/30 bg-gray-500/30;
+}
+.section {
+  @apply mx-auto max-w-md px-4 py-10 sm:max-w-6xl sm:py-16;
+}
+
+/* Smooth anchor scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+.ring-orbit-thin {
+  position: absolute;
+  inset: 0; /* tepat mengisi wrapper (harus square) */
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(168, 85, 247, 0.95),
+    rgba(59, 130, 246, 0.95),
+    rgba(236, 72, 153, 0.95),
+    rgba(168, 85, 247, 0.95)
+  );
+  /* Tipis: 3px */
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 0
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
+  filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.35));
+  will-change: transform;
+  animation: ring-spin 8s linear infinite;
+}
+
+/* Jika ingin lebih tipis/tebal: ubah 3px di atas */
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Opsional: glow card */
+.card-glow {
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 0 40px rgba(59, 130, 246, 0.08),
+    0 20px 60px rgba(0, 0, 0, 0.4);
+}
